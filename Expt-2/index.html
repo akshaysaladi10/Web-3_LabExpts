@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Network_Architecture_Experiment — Experiment 2</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 920px; margin: 32px auto; padding: 0 20px; color: #1f2937; background: #f8fafc; }
+    h1 { text-align: center; color: #111827; margin-bottom: 4px; }
+    h2 { text-align: center; font-size: 1.15rem; color: #374151; margin-top: 0; }
+    h3 { color: #b91c1c; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px; margin-top: 28px; }
+    .cell { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; margin: 14px 0; overflow: hidden; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+    .cell-in { display: flex; gap: 10px; background: #f1f5f9; padding: 12px 14px; border-bottom: 1px solid #e2e8f0; }
+    .badge { font-family: monospace; color: #64748b; font-size: 0.85rem; min-width: 32px; padding-top: 2px; }
+    pre.code { margin: 0; font-family: Consolas, Monaco, monospace; font-size: 0.9rem; overflow-x: auto; white-space: pre-wrap; }
+    .cell-out { padding: 12px 16px; background: #ffffff; }
+    pre.stdout { margin: 0; font-family: Consolas, Monaco, monospace; font-size: 0.88rem; color: #0f172a; white-space: pre-wrap; }
+    .plot { text-align: center; margin: 6px 0 10px; }
+    .plot img { max-width: 100%; height: auto; border: 1px solid #f1f5f9; border-radius: 4px; }
+    .obs { background: #fffbeb; border-left: 4px solid #f59e0b; padding: 10px 14px; border-radius: 4px; margin: 10px 0 18px; }
+    .obs p { margin: 4px 0; }
+    .obs ul { margin: 6px 0 2px 20px; }
+    table { width: 100%; border-collapse: collapse; background: #ffffff; margin: 12px 0 30px; }
+    th, td { border: 1px solid #cbd5e1; padding: 10px 12px; text-align: left; }
+    th { background: #f1f5f9; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h1>EXPERIMENT 2</h1><h2>MODELING CENTRALIZED, DECENTRALIZED AND DISTRIBUTED NETWORK SYSTEMS</h2><p>Aim: To design, simulate, and compare Centralized, Decentralized, and Distributed Network Systems using Python and NetworkX.</p><h3>Step 2: Install Required Libraries</h3><div class="cell"><div class="cell-in"><span class="badge">[1]</span><pre class="code">!pip install networkx matplotlib</pre></div><div class="cell-out"><pre class="stdout">Requirement already satisfied: networkx in C:\Users\Dell\AppData\Local\Programs\Python\Python313\Lib\site-packages (3.6.1)
+Requirement already satisfied: matplotlib in C:\Users\Dell\AppData\Local\Programs\Python\Python313\Lib\site-packages (3.11.1)
+Requirement already satisfied: contourpy&gt;=1.0.1 in C:\Users\Dell\AppData\Local\Programs\Python\Python313\Lib\site-packages (from matplotlib) (1.3.3)
+Requirement already satisfied: cycler&gt;=0.10 in C:\Users\Dell\AppData\Local\Programs\Python\Python313\Lib\site-packages (from matplotlib) (0.12.1)
+Requirement already satisfied: fonttools&gt;=4.28.2 in C:\Users\Dell\AppData\Local\Programs\Python\Python313\Lib\site-packages (from matplotlib) (4.64.0)
+Requirement already satisfied: kiwisolver&gt;=1.3.1 in C:\Users\Dell\AppData\Local\Programs\Python\Python313\Lib\site-packages (from matplotlib) (1.5.1)
+Requirement already satisfied: numpy&gt;=1.25 in C:\Users\Dell\AppData\Local\Programs\Python\Python313\Lib\site-packages (from matplotlib) (2.2.0)
+Requirement already satisfied: packaging&gt;=20.0 in C:\Users\Dell\AppData\Local\Programs\Python\Python313\Lib\site-packages (from matplotlib) (26.3)
+Requirement already satisfied: pillow&gt;=9 in C:\Users\Dell\AppData\Local\Programs\Python\Python313\Lib\site-packages (from matplotlib) (12.3.0)
+Requirement already satisfied: pyparsing&gt;=3 in C:\Users\Dell\AppData\Local\Programs\Python\Python313\Lib\site-packages (from matplotlib) (3.3.2)
+Requirement already satisfied: python-dateutil&gt;=2.7 in C:\Users\Dell\AppData\Local\Programs\Python\Python313\Lib\site-packages (from matplotlib) (2.9.0.post0)
+Requirement already satisfied: six&gt;=1.5 in C:\Users\Dell\AppData\Local\Programs\Python\Python313\Lib\site-packages (from python-dateutil&gt;=2.7-&gt;matplotlib) (1.17.0)
+</pre></div></div><div class="cell"><div class="cell-in"><span class="badge">[2]</span><pre class="code">print(&quot;hello world&quot;)</pre></div><div class="cell-out"><pre class="stdout">hello world
+</pre></div></div><h3>Step 3: Import the Required Libraries</h3><div class="cell"><div class="cell-in"><span class="badge">[3]</span><pre class="code">import networkx as nx
+import matplotlib.pyplot as plt
+print(&quot;Libraries imported successfully&quot;)</pre></div><div class="cell-out"><pre class="stdout">Libraries imported successfully
+</pre></div></div><h3>Step 4: Model a Centralized Network</h3><div class="cell"><div class="cell-in"><span class="badge">[4]</span><pre class="code"># Create Centralized Network
+centralized = nx.star_graph(5)
+
+# Display Network
+plt.figure(figsize=(6, 4))
+pos = nx.spring_layout(centralized, seed=42)
+
+nx.draw(
+    centralized,
+    pos,
+    with_labels=True,
+    node_color=&quot;skyblue&quot;,
+    node_size=1200
+)
+
+plt.title(&quot;Centralized Network&quot;)
+plt.show()</pre></div><div class="cell-out"><div class="plot"><img src="outputs/step4_centralized_network.png" alt="outputs/step4_centralized_network.png" /></div></div></div><div class="obs"><p>Observation:</p><ul><li>Node 0 acts as the central server.</li><li>Nodes 1 to 5 represent client computers.</li><li>All clients communicate through the central server.</li></ul></div><h3>Step 5: Simulate Central Server Failure</h3><div class="cell"><div class="cell-in"><span class="badge">[5]</span><pre class="code"># Copy the centralized network
+failure_network = centralized.copy()
+
+# Remove central server
+failure_network.remove_node(0)
+
+# Display network after failure
+nx.draw(
+    failure_network,
+    with_labels=True,
+    node_color=&quot;orange&quot;,
+    node_size=1200
+)
+
+plt.title(&quot;Centralized Network - Server Failure&quot;)
+plt.show()
+
+print(&quot;Connected:&quot;, nx.is_connected(failure_network))</pre></div><div class="cell-out"><div class="plot"><img src="outputs/step5_centralized_server_failure.png" alt="outputs/step5_centralized_server_failure.png" /></div><pre class="stdout">Connected: False
+</pre></div></div><div class="obs"><p>Observation: After removing the central server, all clients become disconnected. This demonstrates the single point of failure in a centralized architecture.</p></div><h3>Step 6: Model a Decentralized Network</h3><div class="cell"><div class="cell-in"><span class="badge">[6]</span><pre class="code"># Create Decentralized Network
+decentralized = nx.Graph()
+decentralized.add_edges_from([
+    (0, 1),
+    (1, 2),
+    (2, 3),
+    (3, 4),
+    (4, 5),
+    (5, 0),
+    (0, 3),
+    (1, 4)
+])
+
+# Display Network
+plt.figure(figsize=(6, 4))
+
+pos = nx.spring_layout(decentralized, seed=42)
+
+nx.draw(
+    decentralized,
+    pos,
+    with_labels=True,
+    node_color=&quot;lightgreen&quot;,
+    node_size=1200
+)
+
+plt.title(&quot;Decentralized Network&quot;)
+plt.show()</pre></div><div class="cell-out"><div class="plot"><img src="outputs/step6_decentralized_network.png" alt="outputs/step6_decentralized_network.png" /></div></div></div><div class="obs"><p>Observation:</p><ul><li>Multiple nodes are interconnected.</li><li>There is no single central server.</li><li>Nodes have multiple communication paths.</li></ul></div><h3>Step 7: Simulate Decentralized Network Node Failure</h3><div class="cell"><div class="cell-in"><span class="badge">[7]</span><pre class="code"># Copy the decentralized network
+failure_network = decentralized.copy()
+
+# Remove one node
+failure_network.remove_node(0)
+
+# Display network
+nx.draw(
+    failure_network,
+    with_labels=True,
+    node_color=&quot;orange&quot;,
+    node_size=1200
+)
+
+plt.title(&quot;Decentralized Network - Node Failure&quot;)
+plt.show()
+
+print(&quot;Connected:&quot;, nx.is_connected(failure_network))</pre></div><div class="cell-out"><div class="plot"><img src="outputs/step7_decentralized_node_failure.png" alt="outputs/step7_decentralized_node_failure.png" /></div><pre class="stdout">Connected: True
+</pre></div></div><div class="obs"><p>Observation: The remaining nodes may continue communicating through alternative paths, depending on the network topology.</p></div><h3>Step 8: Model a Distributed Network</h3><div class="cell"><div class="cell-in"><span class="badge">[8]</span><pre class="code"># Create Distributed Network
+distributed = nx.erdos_renyi_graph(8, 0.4, seed=42)
+
+# Display Network
+plt.figure(figsize=(6, 4))
+
+pos = nx.spring_layout(distributed, seed=42)
+
+nx.draw(
+    distributed,
+    pos,
+    with_labels=True,
+    node_color=&quot;plum&quot;,
+    node_size=1200
+)
+
+plt.title(&quot;Distributed Network&quot;)
+plt.show()</pre></div><div class="cell-out"><div class="plot"><img src="outputs/step8_distributed_network.png" alt="outputs/step8_distributed_network.png" /></div></div></div><div class="obs"><p>Observation:</p><ul><li>Eight nodes represent independent computing systems.</li><li>Multiple connections enable communication.</li><li>Workloads can be distributed across different nodes.</li></ul></div><h3>Step 9: Simulate Distributed Node Failure</h3><div class="cell"><div class="cell-in"><span class="badge">[9]</span><pre class="code"># Copy distributed network
+failure_network = distributed.copy()
+
+# Remove one node
+failure_network.remove_node(0)
+
+# Display network
+nx.draw(
+    failure_network,
+    with_labels=True,
+    node_color=&quot;orange&quot;,
+    node_size=1200
+)
+
+plt.title(&quot;Distributed Network - Node Failure&quot;)
+plt.show()
+
+print(&quot;Connected:&quot;, nx.is_connected(failure_network))
+print(&quot;Remaining Nodes:&quot;, failure_network.number_of_nodes())</pre></div><div class="cell-out"><div class="plot"><img src="outputs/step9_distributed_node_failure.png" alt="outputs/step9_distributed_node_failure.png" /></div><pre class="stdout">Connected: True
+Remaining Nodes: 7
+</pre></div></div><div class="obs"><p>Observation: The network continues operating through the remaining nodes if the topology remains connected and the application has suitable fault-tolerance mechanisms.</p></div><h3>Step 10: Compare All Three Network Architectures</h3><div class="cell"><div class="cell-in"><span class="badge">[10]</span><pre class="code">networks = {
+    &quot;Centralized&quot;: centralized,
+    &quot;Decentralized&quot;: decentralized,
+    &quot;Distributed&quot;: distributed
+}
+
+for name, graph in networks.items():
+    print(&quot;\n&quot;, name, &quot;Network&quot;)
+    print(&quot;-------------------------&quot;)
+    print(&quot;Number of Nodes:&quot;,
+          graph.number_of_nodes())
+    print(&quot;Number of Connections:&quot;,
+          graph.number_of_edges())
+    print(&quot;Network Connected:&quot;,
+          nx.is_connected(graph))
+    print(&quot;Average Degree:&quot;,
+          round(sum(dict(graph.degree()).values()) /
+                graph.number_of_nodes(), 2))</pre></div><div class="cell-out"><pre class="stdout">
+ Centralized Network
+-------------------------
+Number of Nodes: 6
+Number of Connections: 5
+Network Connected: True
+Average Degree: 1.67
+
+ Decentralized Network
+-------------------------
+Number of Nodes: 6
+Number of Connections: 8
+Network Connected: True
+Average Degree: 2.67
+
+ Distributed Network
+-------------------------
+Number of Nodes: 8
+Number of Connections: 15
+Network Connected: True
+Average Degree: 3.75
+</pre></div></div><h3>Step 11: Observation Table</h3><table><tr><th>Observation</th><th>Centralized</th><th>Decentralized</th><th>Distributed</th></tr><tr><td>Number of nodes</td><td>6</td><td>6</td><td>8</td></tr><tr><td>Central server</td><td>Yes</td><td>No</td><td>No</td></tr><tr><td>Communication</td><td>Through server</td><td>Multiple paths</td><td>Multiple paths</td></tr><tr><td>Node failure impact</td><td>High for central node</td><td>Depends on topology</td><td>Depends on topology</td></tr><tr><td>Scalability</td><td>Limited</td><td>Good</td><td>High potential</td></tr></table>
+</body>
+</html>
