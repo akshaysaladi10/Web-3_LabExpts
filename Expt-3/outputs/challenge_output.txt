@@ -1,0 +1,21 @@
+﻿=== Challenge 1: Add block 3 with two transactions ===
+0 nonce 354 | 000000000000 -> 000ffe5012ae
+1 nonce 10736 | 000ffe5012ae -> 000f85dcfecd
+2 nonce 1003 | 000f85dcfecd -> 00071a07b159
+3 nonce 2411 | 00071a07b159 -> 0007cc8b9b08
+Validate: Chain is VALID
+Balances: {'Asha': 55, 'Ravi': 15, 'Meena': 30}
+
+=== Challenge 2: Delete block 1 with del chain[1] ===
+0 nonce 354 | 000000000000 -> 000ffe5012ae
+2 nonce 1003 | 000f85dcfecd -> 00071a07b159
+Validate: Block 1 INVALID: broken link to block 0
+
+=== Challenge 3 (Stretch): Validate rejecting overspending ===
+1) Original 3-block chain: Chain is VALID
+2) 4-block valid chain: Chain is VALID
+3) Re-mined tampered chain (old validate): Chain is VALID
+   Re-mined tampered chain (new validate): Block 1 INVALID: insufficient funds for Asha (has 100, tried to send 500)
+4) Block 3 overspend (Ravi sends 100, has 30): Block 3 INVALID: insufficient funds for Ravi (has 30, tried to send 100)
+5) Block 3 unknown sender (Kiran sends 10, has 0): Block 3 INVALID: insufficient funds for Kiran (has 0, tried to send 10)
+6) Block 3 sequential overspend (Asha sends 40 then 20, had 50): Block 3 INVALID: insufficient funds for Asha (has 10, tried to send 20)

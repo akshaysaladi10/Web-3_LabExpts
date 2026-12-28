@@ -1,0 +1,5 @@
+﻿A: Block 1 INVALID: contents do not match hash
+B: Block 1 INVALID: no proof of work
+C: Block 2 INVALID: broken link to block 1
+D: Chain is VALID
+{'Asha': -400, 'Ravi': 480, 'Meena': 20}
