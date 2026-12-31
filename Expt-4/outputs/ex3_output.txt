@@ -1,0 +1,8 @@
+﻿$ python setup_demo.py
+Created 3 files in bank_data
+$ python ex3_hash_file.py bank_data/payments.csv
+9bcfd347aaec7710d5b14a32501d3ae805dd44ebaac68005fd2e5ab54dd67f79
+PS> Get-FileHash bank_data\payments.csv -Algorithm SHA256
+Algorithm : SHA256
+Hash      : 9BCFD347AAEC7710D5B14A32501D3AE805DD44EBAAC68005FD2E5AB54DD67F79
+Path      : C:\Users\Dell\Desktop\tasks\Web3_Expts\Web3_Expt-4\bank_data\payments.csv

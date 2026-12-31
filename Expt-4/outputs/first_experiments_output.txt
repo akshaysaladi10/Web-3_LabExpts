@@ -1,0 +1,17 @@
+=== Figure A ===
+>>> hashlib.sha256(b"abc").hexdigest()
+'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'
+>>> hashlib.sha256(b"Abc").hexdigest()
+'06d90109c8cce34ec0c776950465421e176f08b831a938b3c6e76cb7bee8790b'
+>>> len(hashlib.sha256(b"abc").hexdigest())
+64
+>>> hashlib.sha256(b"abc").digest_size * 8
+256
+
+=== Figure B ===
+>>> h.hexdigest() == hashlib.sha256(b"Pay Rs 1000 to Ravi").hexdigest()
+True
+>>> hmac.new(b"lab-demo-key", b"Pay Rs 1000 to Ravi", hashlib.sha256).hexdigest()
+'10efa5fa8538873695b455ecf6485e1616e95eeeaffa7045e89eb2490f80a885'
+>>> sum(bin(x ^ y).count("1") for x, y in zip(a, b))
+142

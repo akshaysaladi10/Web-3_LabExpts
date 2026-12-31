@@ -1,0 +1,15 @@
+﻿$env:INTEGRITY_KEY="lab-demo-key"
+$ python integrity_checker_challenges.py baseline <tmp>\data -m <tmp>\baseline.json -x *.tmp
+Baseline saved: 3 files -> C:\Users\Dell\AppData\Local\Temp\icc_cli_cdb8855c\baseline.json (signed, excluded=['*.tmp'])
+$ python integrity_checker_challenges.py verify <tmp>\data -m <tmp>\baseline.json --audit-log <tmp>\audit.log
+RESULT: PASS - integrity intact
+EXIT_CODE=0
+# Renamed readme.txt -> readme_old.txt
+$ python integrity_checker_challenges.py verify <tmp>\data -m <tmp>\baseline.json --audit-log <tmp>\audit.log
+  RENAMED  readme.txt -> readme_old.txt
+RESULT: FAIL - integrity violated
+EXIT_CODE=1
+Remove-Item Env:INTEGRITY_KEY
+$ python integrity_checker_challenges.py verify <tmp>\data -m <tmp>\baseline.json --audit-log <tmp>\audit.log
+ALERT: INTEGRITY_KEY is not set - unkeyed verification rejected
+EXIT_CODE=1

@@ -1,0 +1,13 @@
+﻿$ python integrity_checker.py baseline bank_data
+Baseline saved: 3 files -> baseline.json (unsigned)
+$ python integrity_checker.py verify bank_data
+RESULT: PASS - integrity intact
+EXIT_CODE=0
+$ python tamper.py
+Tampering done: 1 modified, 1 deleted, 1 added
+$ python integrity_checker.py verify bank_data
+  MODIFIED payments.csv
+  DELETED  readme.txt
+  ADDED    backdoor.sh
+RESULT: FAIL - integrity violated
+EXIT_CODE=1

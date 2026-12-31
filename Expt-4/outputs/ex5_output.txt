@@ -1,0 +1,16 @@
+﻿$env:INTEGRITY_KEY="lab-demo-key"
+$ python setup_demo.py
+Created 3 files in bank_data
+$ python integrity_checker.py baseline bank_data
+Baseline saved: 3 files -> baseline.json (signed)
+$ python tamper.py
+Tampering done: 1 modified, 1 deleted, 1 added
+$ python forge.py
+Baseline forged to match the tampered files
+$ python integrity_checker.py verify bank_data
+ALERT: baseline signature INVALID (manifest altered or wrong key)
+EXIT_CODE=1
+Remove-Item Env:INTEGRITY_KEY
+$ python integrity_checker.py verify bank_data
+RESULT: PASS - integrity intact
+EXIT_CODE=0

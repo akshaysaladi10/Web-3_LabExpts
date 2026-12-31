@@ -1,0 +1,141 @@
+﻿===== first_experiments (Page 3 Figures A & B) =====
+=== Figure A ===
+>>> hashlib.sha256(b"abc").hexdigest()
+'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad'
+>>> hashlib.sha256(b"Abc").hexdigest()
+'06d90109c8cce34ec0c776950465421e176f08b831a938b3c6e76cb7bee8790b'
+>>> len(hashlib.sha256(b"abc").hexdigest())
+64
+>>> hashlib.sha256(b"abc").digest_size * 8
+256
+
+=== Figure B ===
+>>> h.hexdigest() == hashlib.sha256(b"Pay Rs 1000 to Ravi").hexdigest()
+True
+>>> hmac.new(b"lab-demo-key", b"Pay Rs 1000 to Ravi", hashlib.sha256).hexdigest()
+'10efa5fa8538873695b455ecf6485e1616e95eeeaffa7045e89eb2490f80a885'
+>>> sum(bin(x ^ y).count("1") for x, y in zip(a, b))
+142
+
+===== ex1_hash_text.py =====
+'abc'
+  ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad  (64 hex chars)
+'Pay Rs 1000 to Ravi'
+  85de2e9c2f6cf60d29821b405cf68a5e50d34161d9bd88e8915834025b809a95  (64 hex chars)
+'Pay Rs 9000 to Ravi'
+  da7b37a15871bcaff6797b01f278f4d92b675cca2f2c1f750639ab1e80ceea45  (64 hex chars)
+
+===== ex2_avalanche.py =====
+Bits changed: 142 of 256 (55.5%)
+
+===== Exercise 3: setup_demo.py + ex3_hash_file.py + Get-FileHash =====
+$ python setup_demo.py
+Created 3 files in bank_data
+$ python ex3_hash_file.py bank_data/payments.csv
+9bcfd347aaec7710d5b14a32501d3ae805dd44ebaac68005fd2e5ab54dd67f79
+PS> Get-FileHash bank_data\payments.csv -Algorithm SHA256
+Algorithm : SHA256
+Hash      : 9BCFD347AAEC7710D5B14A32501D3AE805DD44EBAAC68005FD2E5AB54DD67F79
+Path      : C:\Users\Dell\Desktop\tasks\Web3_Expts\Web3_Expt-4\bank_data\payments.csv
+
+===== Exercise 4: baseline + verify + tamper + verify =====
+$ python integrity_checker.py baseline bank_data
+Baseline saved: 3 files -> baseline.json (unsigned)
+$ python integrity_checker.py verify bank_data
+RESULT: PASS - integrity intact
+EXIT_CODE=0
+$ python tamper.py
+Tampering done: 1 modified, 1 deleted, 1 added
+$ python integrity_checker.py verify bank_data
+  MODIFIED payments.csv
+  DELETED  readme.txt
+  ADDED    backdoor.sh
+RESULT: FAIL - integrity violated
+EXIT_CODE=1
+
+===== Exercise 5: HMAC-signed baseline + forge attack + unkeyed check =====
+$env:INTEGRITY_KEY="lab-demo-key"
+$ python setup_demo.py
+Created 3 files in bank_data
+$ python integrity_checker.py baseline bank_data
+Baseline saved: 3 files -> baseline.json (signed)
+$ python tamper.py
+Tampering done: 1 modified, 1 deleted, 1 added
+$ python forge.py
+Baseline forged to match the tampered files
+$ python integrity_checker.py verify bank_data
+ALERT: baseline signature INVALID (manifest altered or wrong key)
+EXIT_CODE=1
+Remove-Item Env:INTEGRITY_KEY
+$ python integrity_checker.py verify bank_data
+RESULT: PASS - integrity intact
+EXIT_CODE=0
+
+===== Exercise 6: Real-time watch monitoring =====
+$ python setup_demo.py
+Created 3 files in bank_data
+$ python integrity_checker.py baseline bank_data
+Baseline saved: 3 files -> baseline.json (unsigned)
+$ python integrity_checker.py watch bank_data
+Watching bank_data every 5s. Press Ctrl+C to stop.
+[10:44:12]
+RESULT: PASS - integrity intact
+[10:44:17]
+RESULT: PASS - integrity intact
+  [Second terminal] $ python tamper.py -> Tampering done: 1 modified, 1 deleted, 1 added
+[10:44:22]
+  MODIFIED payments.csv
+  DELETED  readme.txt
+  ADDED    backdoor.sh
+RESULT: FAIL - integrity violated
+
+===== Student Challenges 1-4 (challenges.py) =====
+=== Challenge 3: Skip files matching *.tmp ===
+Baseline saved: 3 files -> C:\Users\Dell\AppData\Local\Temp\challenges_hb8tuasz\baseline.json (signed, excluded=['*.tmp'])
+RESULT: PASS - integrity intact
+
+=== Challenge 1: Detect renamed file as RENAMED (same hash, new name) ===
+  RENAMED  readme.txt -> readme_archived.txt
+RESULT: FAIL - integrity violated
+--- Copy (original still present -> should report ADDED, not RENAMED) ---
+  ADDED    readme_archived.txt
+RESULT: FAIL - integrity violated
+
+=== Challenge 4: Reject unsigned or unkeyed checks ===
+--- 4a) Forged baseline WITH key set ---
+ALERT: baseline signature INVALID (manifest altered or wrong key)
+--- 4b) Forged baseline with INTEGRITY_KEY removed (unkeyed check) ---
+ALERT: INTEGRITY_KEY is not set - unkeyed verification rejected
+--- 4c) Unsigned manifest (signature: null) with key restored ---
+ALERT: baseline is unsigned - unsigned manifest rejected
+--- 4d) Wrong INTEGRITY_KEY ---
+Baseline saved: 3 files -> C:\Users\Dell\AppData\Local\Temp\challenges_hb8tuasz\baseline.json (signed, excluded=['*.tmp'])
+ALERT: baseline signature INVALID (manifest altered or wrong key)
+
+=== Challenge 2: Timestamped FAIL entries in audit.log ===
+[2026-12-31T10:44:58] FAIL | folder=C:\Users\Dell\AppData\Local\Temp\challenges_hb8tuasz\bank_data | integrity violated | RENAMED:readme.txt -> readme_archived.txt
+[2026-12-31T10:44:58] FAIL | folder=C:\Users\Dell\AppData\Local\Temp\challenges_hb8tuasz\bank_data | integrity violated | ADDED:readme_archived.txt
+[2026-12-31T10:44:58] FAIL | folder=C:\Users\Dell\AppData\Local\Temp\challenges_hb8tuasz\bank_data | baseline signature INVALID (manifest altered or wrong key)
+[2026-12-31T10:44:58] FAIL | folder=C:\Users\Dell\AppData\Local\Temp\challenges_hb8tuasz\bank_data | unkeyed verification rejected (INTEGRITY_KEY missing)
+[2026-12-31T10:44:58] FAIL | folder=C:\Users\Dell\AppData\Local\Temp\challenges_hb8tuasz\bank_data | unsigned manifest rejected
+[2026-12-31T10:44:58] FAIL | folder=C:\Users\Dell\AppData\Local\Temp\challenges_hb8tuasz\bank_data | baseline signature INVALID (manifest altered or wrong key)
+
+Verified 6 timestamped FAIL entries recorded in audit.log.
+
+===== Student Challenges 1-4 CLI (integrity_checker_challenges.py) =====
+$env:INTEGRITY_KEY="lab-demo-key"
+$ python integrity_checker_challenges.py baseline <tmp>\data -m <tmp>\baseline.json -x *.tmp
+Baseline saved: 3 files -> C:\Users\Dell\AppData\Local\Temp\icc_cli_cdb8855c\baseline.json (signed, excluded=['*.tmp'])
+$ python integrity_checker_challenges.py verify <tmp>\data -m <tmp>\baseline.json --audit-log <tmp>\audit.log
+RESULT: PASS - integrity intact
+EXIT_CODE=0
+# Renamed readme.txt -> readme_old.txt
+$ python integrity_checker_challenges.py verify <tmp>\data -m <tmp>\baseline.json --audit-log <tmp>\audit.log
+  RENAMED  readme.txt -> readme_old.txt
+RESULT: FAIL - integrity violated
+EXIT_CODE=1
+Remove-Item Env:INTEGRITY_KEY
+$ python integrity_checker_challenges.py verify <tmp>\data -m <tmp>\baseline.json --audit-log <tmp>\audit.log
+ALERT: INTEGRITY_KEY is not set - unkeyed verification rejected
+EXIT_CODE=1
+
